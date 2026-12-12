@@ -9,7 +9,9 @@ A small isometric factory-growth game that runs in the browser. Walk the floor, 
 ## How to play
 
 - Tap a machine or the floor and your character walks there, avoiding obstacles. You can also drag, or use WASD / arrow keys.
-- Carry goods **Material Yard → Processor → Packing Bench → Delivery**. Standing on a machine's ring collects, loads or picks up automatically. After unloading at the Processor or Packing Bench you won't pick up output on the same visit, so you can feed in as much as you like; step off and back on to collect.
+- Use the gold button or Space to walk to the suggested station. Carry goods **Material Yard → Processor → Packing Bench → Delivery**.
+- After unloading, press when the white marker crosses gold to finish up to one load immediately. Each perfect gives you a sprint and adds 25% of the base sale price to your next personal delivery (up to +50%). Heat and inventory limits still apply. Outside gold you collect ready goods, or retry if nothing is ready.
+- You can also walk away to feed the next batch and return for automatic pickup. Open **Stats** to check stock, heat, orders and upgrades. Selecting an affordable upgrade there walks you to its purchase ring.
 - Standing 1.3 seconds on the ring of the Gear Bench, Hiring Desk, Quality Lab or Expansion Gate buys an upgrade. Leave the ring before buying again.
 - Expanding needs both enough deliveries and enough cash. There are 5 chapters × 5 levels each.
 - Keep things running: restock materials, cool overheating machines, clean puddles, recycle scrap, chain deliveries, and fill regular and rush orders.

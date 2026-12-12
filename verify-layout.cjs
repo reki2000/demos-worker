@@ -17,3 +17,34 @@ g.run('player.premium=true;S.stage=20');assert.equal(g.run('recommendedStation()
 g.run('player.moving=true;player.walkPhase=.5');const p1=g.run('gait(player).swing');g.run('player.walkPhase=2');assert.notEqual(p1,g.run('gait(player).swing'));g.run('player.moving=false');assert.equal(g.run('gait(player).swing'),0);
 g.run("S.money=500;save()");const saved=JSON.parse(g.storage.get('shift-walk-factory-v2'));assert.equal(saved.layout,4);assert.equal(saved.state.money,500);
 console.log('PASS wider station spacing, cargo-aware destinations, unavailable equipment, hidden-equipment collisions, walking gait and versioned saves');
+
+// Exercise the same next-action control as the browser, including misses and pause.
+const flowGame=setup(390,844);
+const run=flowGame.run;
+function arrive(id) {
+  run('action(); for(let i=0;i<900 && player.autoPath;i++) update(1/60)');
+  assert.equal(run('player.zone'),id);
+  advance(flowGame,.4);
+}
+arrive('source');
+arrive('proc');
+run('action()');
+assert.equal(run('S.raw'),2);
+assert.equal(run('player.count'),0);
+advance(flowGame,.47);
+run('S.paused=true;action()');
+assert.equal(run('S.flow'),0);
+run('S.paused=false;action()');
+assert.equal(run('S.flow'),1);
+assert.equal(run('S.raw+S.parts'),0);
+assert.equal(run('player.count'),2);
+arrive('pack');
+advance(flowGame,.47);
+run('action()');
+assert.equal(run('S.flow'),2);
+assert.equal(run('S.packIn+S.products'),0);
+arrive('delivery');
+assert.equal(run('S.sold'),2);
+assert.equal(run('S.money'),42);
+assert.equal(run('S.flow'),0);
+console.log('PASS retry, pause, two perfect finishes, conservation and sale reset');
