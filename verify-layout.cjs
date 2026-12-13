@@ -17,3 +17,61 @@ g.run('player.premium=true;S.stage=20');assert.equal(g.run('recommendedStation()
 g.run('player.moving=true;player.walkPhase=.5');const p1=g.run('gait(player).swing');g.run('player.walkPhase=2');assert.notEqual(p1,g.run('gait(player).swing'));g.run('player.moving=false');assert.equal(g.run('gait(player).swing'),0);
 g.run("S.money=500;save()");const saved=JSON.parse(g.storage.get('shift-walk-factory-v2'));assert.equal(saved.layout,4);assert.equal(saved.state.money,500);
 console.log('PASS wider station spacing, cargo-aware destinations, unavailable equipment, hidden-equipment collisions, walking gait and versioned saves');
+
+// Exercise the same next-action control as the browser, including misses and pause.
+const flowGame=setup(390,844);
+const run=flowGame.run;
+function arrive(id) {
+  run('action(); for(let i=0;i<900 && player.autoPath;i++) update(1/60)');
+  assert.equal(run('player.zone'),id);
+  advance(flowGame,.4);
+}
+arrive('source');
+arrive('proc');
+run('action()');
+assert.equal(run('S.raw'),2);
+assert.equal(run('player.count'),0);
+advance(flowGame,.47);
+run('S.paused=true;action()');
+assert.equal(run('S.flow'),0);
+run('S.paused=false;action()');
+assert.equal(run('S.flow'),1);
+assert.equal(run('S.raw+S.parts'),0);
+assert.equal(run('player.count'),2);
+arrive('pack');
+advance(flowGame,.47);
+run('action()');
+assert.equal(run('S.flow'),2);
+assert.equal(run('S.packIn+S.products'),0);
+arrive('delivery');
+assert.equal(run('S.sold'),2);
+assert.equal(run('S.money'),42);
+assert.equal(run('S.flow'),0);
+console.log('PASS retry, pause, two perfect finishes, conservation and sale reset');
+
+// Check both faces and the two rear corners of the press.
+assert.equal(run('machineCells.length'),16);
+assert(run('stations.every(st=>machineCells.includes(st.id))'));
+for(const [dx,dz,hidden] of [[0,-1,true],[-1.2,0,true],[0,1,false],[1.2,0,false],[-1.3,-1,true],[1.3,1,false]]){
+  assert.equal(run(`occludes({x:0,z:0},{x:${dx},z:${dz}})`),hidden);
+}
+assert.equal(run('robotPose({facingX:0,facingZ:-1,cargo:"part"}).cell'),12);
+assert.equal(run('robotPose({facingX:1,facingZ:0}).flip'),true);
+assert.equal(run('robotPose({facingX:0,facingZ:1,cargo:"raw"}).cell'),8);
+console.log('PASS workshop sprite coverage, rear occlusion and cargo pose');
+
+for(let n=1;n<=8;n++){
+  const slots=run(`cargoLayout(${n})`);
+  assert.equal(slots.length,n);
+  assert.equal(new Set(slots.map(s=>s.x+','+s.y)).size,n);
+}
+assert.equal(run("cargoKind({cargo:'product',premium:true})"),'painted');
+const phone=setup(320,640);
+phone.run("Object.assign(player,{x:5.2,z:7.15,zone:'source',cargo:'raw',count:2});updateUI();draw()");
+assert.equal(phone.els.get('context-title').textContent,'Materials × 2');
+assert.equal(phone.run('edgeTarget.st.id'),'proc');
+assert.equal(phone.run('tapDestinationAt(edgeTarget.x,edgeTarget.y).station'),'proc');
+phone.run("navigatePlayer(tapDestinationAt(edgeTarget.x,edgeTarget.y));updateUI()");
+assert(phone.els.get('act-label').textContent.includes('Processor'));
+assert.equal(phone.run('destination().id'),'proc');
+console.log('PASS cargo stacks, painted products, mobile destination marker and travel label');
