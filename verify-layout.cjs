@@ -48,3 +48,14 @@ assert.equal(run('S.sold'),2);
 assert.equal(run('S.money'),42);
 assert.equal(run('S.flow'),0);
 console.log('PASS retry, pause, two perfect finishes, conservation and sale reset');
+
+// Check both faces and the two rear corners of the press.
+assert.equal(run('machineCells.length'),16);
+assert(run('stations.every(st=>machineCells.includes(st.id))'));
+for(const [dx,dz,hidden] of [[0,-1,true],[-1.2,0,true],[0,1,false],[1.2,0,false],[-1.3,-1,true],[1.3,1,false]]){
+  assert.equal(run(`occludes({x:0,z:0},{x:${dx},z:${dz}})`),hidden);
+}
+assert.equal(run('robotPose({facingX:0,facingZ:-1,cargo:"part"}).cell'),12);
+assert.equal(run('robotPose({facingX:1,facingZ:0}).flip'),true);
+assert.equal(run('robotPose({facingX:0,facingZ:1,cargo:"raw"}).cell'),8);
+console.log('PASS workshop sprite coverage, rear occlusion and cargo pose');

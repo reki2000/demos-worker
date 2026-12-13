@@ -24,8 +24,9 @@ Progress is saved in your browser (localStorage). No purchases, no ads, no exter
 | File | Purpose |
 | --- | --- |
 | `index.html` | Page layout, CSS and help text |
+| `art/` | Generated WebP artwork for the harbour, steel floor, four-by-four machine and robot sprite sheets |
 | `engine.js` | Movement, economy, progression, rendering and saving |
-| `build.cjs` | Inlines `engine.js` into a single `SHIFT-game.html` |
+| `build.cjs` | Inlines all four WebP assets and `engine.js` into a single `SHIFT-game.html` |
 | `verify*.cjs`, `balance.cjs` | Gameplay, layout, rendering and balance checks |
 
 ## Development
