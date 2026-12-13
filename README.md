@@ -9,6 +9,7 @@ A small isometric factory-growth game that runs in the browser. Walk the floor, 
 ## How to play
 
 - Tap a machine or the floor and your character walks there, avoiding obstacles. You can also drag, or use WASD / arrow keys.
+- Check the cargo icon and count beside the gold button. Each unit appears on the robot’s tray. Tap the arrow with the station name when the destination is off screen.
 - Use the gold button or Space to walk to the suggested station. Carry goods **Material Yard → Processor → Packing Bench → Delivery**.
 - After unloading, press when the white marker crosses gold to finish up to one load immediately. Each perfect gives you a sprint and adds 25% of the base sale price to your next personal delivery (up to +50%). Heat and inventory limits still apply. Outside gold you collect ready goods, or retry if nothing is ready.
 - You can also walk away to feed the next batch and return for automatic pickup. Open **Stats** to check stock, heat, orders and upgrades. Selecting an affordable upgrade there walks you to its purchase ring.

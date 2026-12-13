@@ -59,3 +59,19 @@ assert.equal(run('robotPose({facingX:0,facingZ:-1,cargo:"part"}).cell'),12);
 assert.equal(run('robotPose({facingX:1,facingZ:0}).flip'),true);
 assert.equal(run('robotPose({facingX:0,facingZ:1,cargo:"raw"}).cell'),8);
 console.log('PASS workshop sprite coverage, rear occlusion and cargo pose');
+
+for(let n=1;n<=8;n++){
+  const slots=run(`cargoLayout(${n})`);
+  assert.equal(slots.length,n);
+  assert.equal(new Set(slots.map(s=>s.x+','+s.y)).size,n);
+}
+assert.equal(run("cargoKind({cargo:'product',premium:true})"),'painted');
+const phone=setup(320,640);
+phone.run("Object.assign(player,{x:5.2,z:7.15,zone:'source',cargo:'raw',count:2});updateUI();draw()");
+assert.equal(phone.els.get('context-title').textContent,'Materials × 2');
+assert.equal(phone.run('edgeTarget.st.id'),'proc');
+assert.equal(phone.run('tapDestinationAt(edgeTarget.x,edgeTarget.y).station'),'proc');
+phone.run("navigatePlayer(tapDestinationAt(edgeTarget.x,edgeTarget.y));updateUI()");
+assert(phone.els.get('act-label').textContent.includes('Processor'));
+assert.equal(phone.run('destination().id'),'proc');
+console.log('PASS cargo stacks, painted products, mobile destination marker and travel label');
